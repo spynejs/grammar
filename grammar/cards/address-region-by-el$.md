@@ -25,4 +25,5 @@ _modernized: .arr → .els (legacy alias)_
 **Caveats:**
 - el$.toggle is a thin alias delegating to toggleClass — both valid; toggleClass is the emitted canonical; .toggle is recognize-never-emit.
 - Undocumented behavior (framework source, reference-note pending): omitted-bool toggleClass over MULTIPLE matches derives bool from the FIRST element's state and reuses it — all matches synchronize to the first match's inverted state, not per-element independent toggling.
+- DOM reads in a handler observe every write the same handler has already made, including the CSS consequences of an attribute it set: the reflow is synchronous. A trait that both measures its region and flips an attribute the stylesheet reacts to (one that hides children, say) must read first and flip second — measured after the flip, every hidden child is display:none, every rect is zero, and nothing errors.
 

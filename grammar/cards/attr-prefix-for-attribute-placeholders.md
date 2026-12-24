@@ -23,4 +23,5 @@ In app-model / template data, any key whose value populates an ELEMENT ATTRIBUTE
 **Caveats:**
 - Necessity condition is precise: template-as-data + CMS. Uniform application outside that condition is a style choice, not a rule.
 - RESOLVED (empty-attr mechanism retracted): the mid-tag ban is positional, not scopal. Boolean-attribute presence uses pre-computed flags with element-level variants; value attributes bind via attr* normally.
+- LINKS UNDER THE CMS: a text token inside an `<a>` whose href is attr-bound (`<a href="{{attrHref}}">{{linkText}}</a>`) pairs normally — the CMS skips the attr key and still pairs the text token inside the anchor. A link PARSED OUT of one authored copy string costs editability: derived strings are never proxified, so the line silently stops being authorable. Prefer an authored split — the URL as its own attr-prefixed key beside the copy.
 

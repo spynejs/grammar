@@ -24,3 +24,7 @@ new LocalStorageNullView().appendToNull();
 // absent; the framework-legible form of a 'service'
 ```
 **Refs:** ref:ViewStream.appendToNull
+
+**Caveats:**
+- Specimen: a null view as the sole owner of a global browser API (fullscreen) — views transmit requests; the null view calls the API and reports the browser's own change event back through a transmit. The channel's state then says what happened, never what was merely asked.
+

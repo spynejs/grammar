@@ -63,7 +63,7 @@
     },
     {
       "id": "channel-reads-dom-from-payload",
-      "card": null,
+      "card": "grammar/cards/channel-reads-dom-from-payload.md",
       "says": "a channel never queries the document: DOM values reach it in a payload from a view",
       "detector": "pattern",
       "in": "channel-scripts",

@@ -1,5 +1,5 @@
 # AGENTS.md — SpyneJS Development
-stackVersion: v50-r13 — assert this against the version you were told to use before generating.
+stackVersion: v50-r14 — assert this against the version you were told to use before generating.
 
 You are working in a SpyneJS codebase. SpyneJS is a browser-platform-first frontend framework — do not translate React/Vue/Angular idioms into it. Your training priors about frontend frameworks are raw material that the knowledge in this repo corrects.
 
@@ -18,10 +18,10 @@ For the full mental model (what kind of thing everything is), read `grammar/01-m
 
 ## Rules of the road (ambient — always apply)
 
-- A ViewStream class carries ONLY: constructor, broadcastEvents, addActionListeners, onRendered. All other methods live in traits.
+- A ViewStream class carries ONLY: constructor, broadcastEvents, addActionListeners, onRendered. All other methods live in traits. (details: grammar/cards/wiring-surface-only-on-viewstream.md)
 - Views never reference views. Cross-view communication: sendInfoToChannel → channel → listener.
 - NEVER addEventListener in application code. DOM events are declared in broadcastEvents (bound after onRendered — children appended there are covered).
-- Data rides the payload as the element's dataset; reads are live at event time. The bound element is srcElement — never event.target.
+- Data rides the payload as the element's dataset; reads are live at event time. The bound element is srcElement — never event.target. (details: grammar/cards/srcElement-over-event-target.md)
 - Listeners: [ACTION_PATTERN, 'trait$Method', filter?]. Exact labels beat patterns; write matches as precisely as possible.
 - Filters: bare keys match payload data; use payload methods for conditions; conform server fields to result/data at the fetch map (a nested 'payload' key inside payload data is malformed).
 - props.channels and props.traits are always arrays — assigned as literals, never `|| [...]` defensive defaults (the class owns its props). Replay channels seed state in onRegistered; views born from a replay channel's own event take ['CHANNEL', true].
@@ -32,6 +32,9 @@ For the full mental model (what kind of thing everything is), read `grammar/01-m
 - Canonical forms only: replay, toggleClass, arrays, {{.}}. Older aliases exist in legacy code — recognize them when reading; never write them (details: grammar/cards/recognize-never-emit.md).
 - Dispose the parent, the tree goes. Route-tier swaps: the parent only adds; each child removes itself on the governing event.
 - Constants live on SpyneAppProperties — never in constants files.
+- Channels never query the document. DOM values arrive in the payload a view sent — the element's dataset, payload fields, sendInfoToChannel; an element reference the payload carries (srcElement) is payload data, not a query (details: grammar/cards/channel-reads-dom-from-payload.md).
+- A Channel's cross-channel setup — getChannel, mergeChannels, pipelines — is authored in onRegistered (details: grammar/cards/wire-in-onRegistered.md).
+- Views are named by structural role suffix — Container nests, View maintains its own DOM unit, Item is a single interactive element (details: grammar/cards/name-views-by-role-suffix.md).
 
 ## Task recognition
 

@@ -4,6 +4,13 @@ All notable changes to the SpyneJS Generative Grammar package (`@spynejs/grammar
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-24
+
+- Rendered from knowledge-stack round v50-r14 (hash-pinned in `manifest.json`)
+- Added: the card `channel-reads-dom-from-payload` — the rule that shipped cardless in 0.5.0 now has its card, `checks.json` names it, and it joins the ambient rules
+- Content round v50-r14: one caveat on each of seven cards (a bare root-level CMS token, replay on request-emitting channels, read-before-hide measurement, keyboard-mode focus, CMS live links, the pageItem-tier replacement form, the fullscreen null-view specimen), and the ambient rules in AGENTS.md now point at their card files
+- Framework compatibility: spynejs >=0.25
+
 ## [0.5.0] — 2026-12-23
 
 - Rendered from knowledge-stack round v50-r13 (hash-pinned in `manifest.json`)

@@ -1,6 +1,6 @@
 {
   "name": "@spynejs/grammar",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "The SpyneJS Generative Grammar — what AI agents read to write well-formed SpyneJS: cards (the operations), records (the constructions), the mental model, the trees that route any task to them, and the conformance check (`spynejs-grammar check`) that reads a project against the rules a script can decide.",
   "license": "MIT",
   "author": "Relevant Context, Inc.",

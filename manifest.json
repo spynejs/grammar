@@ -1,14 +1,14 @@
 {
   "$schema-note": "Programmatic front door for @spynejs/grammar. Stable contract: spyne-cli and MCP consumers read this file. Fields never repurposed; additions only.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "frameworkCompat": {
     "spynejs": ">=0.25"
   },
   "generatedFrom": {
-    "stackVersion": "v50-r13",
+    "stackVersion": "v50-r14",
     "sha256": {
-      "spynejs-knowledge-stack": "0fb080d57c28fd5063cd2a6f95a5a437e60f06e27f2ced3c09d27a81baaa8bb1",
-      "cc-spynejs-kit": "d4d96f370b570d8c4021403d69ff11af3ddb7b027d3b7ec0910ba76dc846c000"
+      "spynejs-knowledge-stack": "701ea412ad1620bf3b593c38ae3e43f9dd02be6e3bf082f22d6ee3b796ec967a",
+      "cc-spynejs-kit": "1e5703af31838c4dfde53b2e839e996c3bdcd131d3f5f791d5ce436b46fd81f3"
     }
   },
   "entry": {
@@ -19,7 +19,7 @@
     "checks": "checks.json"
   },
   "counts": {
-    "cards": 91,
+    "cards": 92,
     "records": 32
   },
   "files": [
@@ -136,6 +136,12 @@
       "kind": "card",
       "topic": "behavior",
       "description": "Route one channel's output back into a transmit using a null-appended ViewStream (appendToNull — lives in hidden #spyne-null-views, fully active on channels) that listens and does sendInfoToChannel."
+    },
+    {
+      "path": "grammar/cards/channel-reads-dom-from-payload.md",
+      "kind": "card",
+      "topic": "behavior",
+      "description": "A channel never queries the document: DOM values reach it in a ChannelPayload sent by a view — the element's dataset, payload fields, or sendInfoToChannel. A channel method reads what its payload carries, never what the document holds."
     },
     {
       "path": "grammar/cards/choose-base-class.md",

@@ -23,4 +23,5 @@ addActionListeners() {
 
 **Caveats:**
 - TIER SCOPE (Acme error, logged): this is a PAGE-tier (route-governed) pattern. Generalizing it down to parent-governed pageItems creates ordering problems that then attract spurious fixes — the observed failure chained skip-first onto an ordering bug the generalization itself caused.
+- PAGEITEM TIER, the positive form: the parent holds its OWN child on props, disposes it, and appends the replacement. Parent governance is the tier's definition — a parent holding its own child is not the cross-view reference nest-view-without-handle forbids. The distributed form above (each child carries its own exit) stays page-tier.
 

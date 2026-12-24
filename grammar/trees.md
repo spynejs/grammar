@@ -143,4 +143,4 @@
 - Nav/menus/breadcrumbs from config -> op:render-nav-from-config
 - Navigation itself is data on a channel -> op:route-as-data
 
-Ambient rules (always apply, in CLAUDE.md): wiring-surface-only-on-viewstream, srcElement-over-event-target, dataset-as-payload, conform-incoming-data, wire-in-onRegistered, use-framework-ui-action-labels, design-action-label-vocabulary, dispose-as-unit, no-leaked-subscription, clone-frozen-payload, recognize-never-emit, name-route-keys-for-legibility, name-views-by-role-suffix, name-trait-prefixes-by-composer, safeclone-for-proxified-data, images-by-search-intent-not-url
+Ambient rules (always apply, in CLAUDE.md): wiring-surface-only-on-viewstream, srcElement-over-event-target, dataset-as-payload, conform-incoming-data, wire-in-onRegistered, use-framework-ui-action-labels, design-action-label-vocabulary, dispose-as-unit, no-leaked-subscription, clone-frozen-payload, recognize-never-emit, name-route-keys-for-legibility, name-views-by-role-suffix, name-trait-prefixes-by-composer, safeclone-for-proxified-data, images-by-search-intent-not-url, channel-reads-dom-from-payload

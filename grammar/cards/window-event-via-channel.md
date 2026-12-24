@@ -22,3 +22,7 @@ addActionListeners() {
 // in application code
 ```
 **Refs:** ref:SpyneApp.config.window
+
+**Caveats:**
+- FOCUS IS PART OF A KEY VOCABULARY: when keyup drives a mode from CHANNEL_WINDOW, the control that launched the mode still has focus, and Space/Enter activate IT as a click instead of feeding the vocabulary. Blur the launching control in the handler that enters the mode.
+
