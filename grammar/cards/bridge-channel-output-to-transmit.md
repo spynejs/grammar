@@ -19,3 +19,7 @@ static channelServerReconcile$fireRequest(intent) {
 // the null view's only job: relay this event via sendInfoToChannel
 ```
 **Refs:** ref:ViewStream.appendToNull, ref:ViewStream.sendInfoToChannel, ref:Channel.getChannel
+
+**Caveats:**
+- CHECKED BY A SCRIPT. `spynejs-grammar check` (rule `bridge-channel-output-to-transmit`) reads a project's own source for the forms of this that a script can decide, and a project's `npm test` fails where one is found. It does not check the rest of this card. A deliberate exception is declared in a comment on the line or the line above, `// conformance-allow bridge-channel-output-to-transmit: <the reason>`, and is printed on every run.
+

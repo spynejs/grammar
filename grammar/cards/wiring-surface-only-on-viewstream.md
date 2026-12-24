@@ -25,3 +25,7 @@ export class PageView extends ViewStream {
 // onRendered — everything else is a trait
 ```
 **Refs:** ref:ViewStream.broadcastEvents, ref:ViewStream.addActionListeners, ref:ViewStream.onRendered, 01:behavior-lives-in-channels-and-their-traits
+
+**Caveats:**
+- CHECKED BY A SCRIPT. `spynejs-grammar check` (rule `wiring-surface-only-on-viewstream`) reads a project's own source for the forms of this that a script can decide, and a project's `npm test` fails where one is found. It does not check the rest of this card. A deliberate exception is declared in a comment on the line or the line above, `// conformance-allow wiring-surface-only-on-viewstream: <the reason>`, and is printed on every run.
+

@@ -16,3 +16,7 @@ static uiMenuDrawer$SetActiveLink(e) {
 // dataset ROUTE links self-describe (data-page-id)
 ```
 **Refs:** ref:SpyneApp.config.route
+
+**Caveats:**
+- CHECKED BY A SCRIPT. `spynejs-grammar check` (rule `read-route-context-from-payload`) reads a project's own source for the forms of this that a script can decide, and a project's `npm test` fails where one is found. It does not check the rest of this card. A deliberate exception is declared in a comment on the line or the line above, `// conformance-allow read-route-context-from-payload: <the reason>`, and is printed on every run.
+

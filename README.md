@@ -6,7 +6,7 @@ The SpyneJS Generative Grammar, in package form — what AI agents read to write
 
 ## What this is
 
-A content-only package (nothing compiles, nothing executes): 91 cards (the operations), 32 records (the constructions), the mental model, and the trees that route any SpyneJS task to the cards and records that govern it. It is a render of the same corpus that produces the framework's agent kits — one source, versioned together.
+The corpus in package form: 91 cards (the operations), 32 records (the constructions), the mental model, and the trees that route any SpyneJS task to the cards and records that govern it. It is a render of the same corpus that produces the framework's agent kits — one source, versioned together. Since 0.5.0 the package also carries the conformance check: `spynejs-grammar check [folder]` reads a project's own source against the rules of the Grammar a script can decide (`checks.json`, each rule naming its card), and a template's `npm test` runs it; also importable as `@spynejs/grammar/check`.
 
 ## Who consumes it
 

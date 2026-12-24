@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes to the SpyneJS Knowledge Base package. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning policy: **minor tracks framework releases, patch is knowledge-only corrections.** Every release records the knowledge-stack round it renders (`generatedFrom` in `manifest.json`).
+All notable changes to the SpyneJS Generative Grammar package (`@spynejs/grammar`). Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning policy: **minor is a corpus round or a package capability, patch is package-owned corrections.** Every release records the knowledge-stack round it renders (`generatedFrom` in `manifest.json`).
 
 ## [Unreleased]
+
+## [0.5.0] — 2026-12-23
+
+- Rendered from knowledge-stack round v50-r13 (hash-pinned in `manifest.json`)
+- Added: the conformance check — `spynejs-grammar check [folder] [--json]`, rules as data in `checks.json` (each rule naming its card), importable as `@spynejs/grammar/check`; `acorn` is the one dependency; a declared exception (`// conformance-allow <rule>: <reason>`) is honored and printed
+- Content round v50-r13: one caveat on each of the ten checked cards, naming the check that covers it
+- Framework compatibility: spynejs >=0.25
 
 ## [0.4.0] — 2026-11-22
 

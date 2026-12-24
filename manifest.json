@@ -1,14 +1,14 @@
 {
   "$schema-note": "Programmatic front door for @spynejs/grammar. Stable contract: spyne-cli and MCP consumers read this file. Fields never repurposed; additions only.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "frameworkCompat": {
     "spynejs": ">=0.25"
   },
   "generatedFrom": {
-    "stackVersion": "v50-r12",
+    "stackVersion": "v50-r13",
     "sha256": {
-      "spynejs-knowledge-stack": "2a61515917f7b2c2ea52107f577c335c69db36aac0fa287b7cb77f383bb0ac9d",
-      "cc-spynejs-kit": "90f235b6c89c853d7f374d067860dccf0faea222ebba1f449cce324f535fb114"
+      "spynejs-knowledge-stack": "0fb080d57c28fd5063cd2a6f95a5a437e60f06e27f2ced3c09d27a81baaa8bb1",
+      "cc-spynejs-kit": "d4d96f370b570d8c4021403d69ff11af3ddb7b027d3b7ec0910ba76dc846c000"
     }
   },
   "entry": {
