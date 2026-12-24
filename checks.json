@@ -1,0 +1,130 @@
+{
+  "$schema-note": "The rules of the Grammar that a script can decide. Read by lib/check-conformance.mjs (the `spynejs-grammar check` command) and by spyne-cli. An id is the card that states the rule, where there is one. Additions only; an id is never repurposed.",
+  "exception": {
+    "comment": "conformance-allow <id>: <the reason>",
+    "where": "On the finding's line or the line above it, in a script. Every exception is counted and printed."
+  },
+  "checks": [
+    {
+      "id": "wiring-surface-only-on-viewstream",
+      "card": "grammar/cards/wiring-surface-only-on-viewstream.md",
+      "says": "a ViewStream class carries only constructor, broadcastEvents, addActionListeners and onRendered",
+      "detector": "viewstream-methods",
+      "allow": ["constructor", "broadcastEvents", "addActionListeners", "onRendered"]
+    },
+    {
+      "id": "declare-broadcast-events",
+      "card": "grammar/cards/declare-broadcast-events.md",
+      "gate": "grammar/cards/bare-metal-event-listener.md",
+      "says": "no addEventListener and no on-event property: DOM events are declared in broadcastEvents",
+      "detector": "pattern",
+      "in": "scripts",
+      "patterns": [
+        { "match": "\\.addEventListener\\s*\\(", "finding": "addEventListener" },
+        { "match": "\\b(?:window|document)\\.on[a-z]+\\s*=[^=]", "finding": "an on-event property" }
+      ]
+    },
+    {
+      "id": "recognize-never-emit",
+      "card": "grammar/cards/recognize-never-emit.md",
+      "says": "none of the legacy forms is written",
+      "detector": "pattern",
+      "in": "scripts-and-templates",
+      "patterns": [
+        { "match": "\\bsendCachedPayload\\b", "finding": "sendCachedPayload: use replay" },
+        { "match": "\\.addChannel\\s*\\(", "finding": "addChannel(): use props.channels" },
+        { "match": "\\.el\\$(?:\\([^)]*\\))?\\.toggle\\s*\\(", "finding": "el$.toggle: use toggleClass" },
+        { "match": "\\bpropFilters\\b", "finding": "propFilters: write the keys on the filter itself" },
+        { "match": "\\{\\{\\.\\*\\}\\}", "finding": "{{.*}}: use {{.}}" },
+        { "match": "props\\.(?:traits|channels)\\s*=\\s*['\"`]", "finding": "a string: props.traits and props.channels are arrays" }
+      ]
+    },
+    {
+      "id": "compose-trait-for-capability",
+      "card": "grammar/cards/compose-trait-for-capability.md",
+      "says": "props.traits and props.channels are array literals, with no || default",
+      "detector": "pattern",
+      "in": "scripts",
+      "patterns": [
+        { "match": "props\\.(traits|channels)\\s*=\\s*props\\.\\1\\s*\\|\\|", "finding": "a || default: assign the array" }
+      ]
+    },
+    {
+      "id": "name-trait-prefixes-by-composer",
+      "card": "grammar/cards/name-trait-prefixes-by-composer.md",
+      "says": "a trait's methods carry its prefix",
+      "detector": "trait-prefix"
+    },
+    {
+      "id": "bridge-channel-output-to-transmit",
+      "card": "grammar/cards/bridge-channel-output-to-transmit.md",
+      "says": "a channel does not send into another channel",
+      "detector": "channel-transmit"
+    },
+    {
+      "id": "channel-reads-dom-from-payload",
+      "card": null,
+      "says": "a channel never queries the document: DOM values reach it in a payload from a view",
+      "detector": "pattern",
+      "in": "channel-scripts",
+      "patterns": [
+        {
+          "match": "\\bdocument\\.(?:querySelector(?:All)?|getElementById|getElementsBy\\w+|body|documentElement|activeElement|forms|images|links)\\b",
+          "finding": "{match}: a query of the document"
+        }
+      ]
+    },
+    {
+      "id": "declare-action-listeners",
+      "card": "grammar/cards/declare-action-listeners.md",
+      "says": "a listener names a trait method that exists, and an action is listened to once per view",
+      "detector": "action-listeners"
+    },
+    {
+      "id": "read-route-context-from-payload",
+      "card": "grammar/cards/read-route-context-from-payload.md",
+      "says": "the route is read from a route payload, never from location or history",
+      "detector": "pattern",
+      "in": "scripts",
+      "patterns": [
+        { "match": "\\blocation\\.(?:pathname|search|hash)\\b", "finding": "{match}" },
+        { "match": "\\bhistory\\.\\w+\\s*(?:\\(|=[^=])", "finding": "{match}" }
+      ]
+    },
+    {
+      "id": "shape-data-for-logicless-template",
+      "card": "grammar/cards/shape-data-for-logicless-template.md",
+      "says": "no template section opens or closes inside a tag",
+      "detector": "pattern",
+      "in": "templates",
+      "patterns": [
+        { "match": "<[a-zA-Z][^<>]*\\{\\{[#^/][^<>]*>", "finding": "a section inside a tag" }
+      ]
+    },
+    {
+      "id": "author-navigation-as-dataset-links",
+      "card": "grammar/cards/author-navigation-as-dataset-links.md",
+      "says": "a link to a page of the app is a ROUTE anchor",
+      "detector": "route-anchors"
+    },
+    {
+      "id": "one-application-framework",
+      "card": null,
+      "says": "no other application framework is a dependency",
+      "detector": "dependencies",
+      "patterns": [
+        { "match": "^(react|react-dom|preact|vue|svelte|solid-js|next|nuxt|@angular/.+)$", "finding": "an application framework" }
+      ]
+    }
+  ],
+  "project": {
+    "note": "Rules of a project's layout, not of the Grammar. A project states its own in a `spynejs.conformance` key of its package.json; these are what `spyne-cli create-app` makes.",
+    "srcEntries": ["app", "packs", "scss", "static", "tests", "index.js", "index.tmpl.html", "dev-tools.js"],
+    "styleImporter": "src/index.js",
+    "skip": ["src/tests/", "src/static/"],
+    "checks": [
+      { "id": "one-style-entry", "says": "styles enter once, from the entry script", "detector": "style-entry" },
+      { "id": "source-in-its-place", "says": "nothing sits directly in src/ beyond the entry files", "detector": "src-entries" }
+    ]
+  }
+}

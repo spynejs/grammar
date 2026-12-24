@@ -7,19 +7,31 @@
   "sideEffects": false,
   "files": [
     "grammar/",
+    "bin/",
+    "lib/",
+    "checks.json",
     "manifest.json",
     "README.md",
     "AGENTS.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
+  "bin": {
+    "spynejs-grammar": "bin/spynejs-grammar.mjs"
+  },
   "exports": {
     ".": "./manifest.json",
     "./manifest.json": "./manifest.json",
+    "./checks.json": "./checks.json",
+    "./check": "./lib/check-conformance.mjs",
     "./grammar/*": "./grammar/*"
   },
   "scripts": {
+    "test": "node test/check-conformance.test.mjs",
     "verify:pack": "npm pack --dry-run"
+  },
+  "dependencies": {
+    "acorn": "^8.15.0"
   },
   "publishConfig": {
     "access": "public"

@@ -15,7 +15,8 @@
     "agents": "AGENTS.md",
     "spec": "grammar/00-agent-spec.md",
     "mentalModel": "grammar/01-mental-model.md",
-    "trees": "grammar/trees.md"
+    "trees": "grammar/trees.md",
+    "checks": "checks.json"
   },
   "counts": {
     "cards": 91,

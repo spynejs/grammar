@@ -4,6 +4,10 @@ All notable changes to the SpyneJS Knowledge Base package. Format follows [Keep 
 
 ## [Unreleased]
 
+- DRAFT, not released: a conformance check. `checks.json` lists the rules of the Grammar a script can decide, each with the card that states it; `spynejs-grammar check [folder]` (and `@spynejs/grammar/check`) reads a project's source against them. The package is no longer content-only: it has a command, and `acorn` as its one dependency.
+- Each of the ten cards the check covers ends with a "Checked by" line.
+- `manifest.json`: `entry.checks` added.
+
 ## [0.4.0] — 2026-11-22
 
 - Rendered from knowledge-stack round v50-r12 (hash-pinned in `manifest.json`)

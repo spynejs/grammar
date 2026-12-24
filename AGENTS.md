@@ -52,6 +52,12 @@ For the full mental model (what kind of thing everything is), read `grammar/01-m
 
 When you complete a task, state which record and cards you applied (by ID). If none fit, say NO-FIT and what you did instead — that report is wanted.
 
+## Conformance check
+
+Some of these rules are decided by a script. `spynejs-grammar check` reads the project's own source and reports each departure with its file, its line and the card to read; a project made by `spyne-cli create-app` runs it in `npm test`. The rules it checks are listed in `checks.json`, and each card it covers says so in its last line. Run it after changing code, and fix what it reports before reporting a task complete. It does not replace the cards: most rules of the Grammar are judgment, and are not checked.
+
+A deliberate exception (a gated card, such as grammar/cards/bare-metal-event-listener.md) is declared where it happens, on the line or the line above: `// conformance-allow <rule>: <the reason>`. It is printed on every run.
+
 ## Package navigation (this npm package)
 
 This is `@spynejs/grammar` — the SpyneJS Generative Grammar in package form. `manifest.json` at the package root is the machine-readable index: version, `frameworkCompat`, and every file with its topic. The Grammar itself lives under `grammar/` at the paths referenced above; `manifest.json → entry` is the stable way to locate the trees, cards, records, and mental model.

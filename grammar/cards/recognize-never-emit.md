@@ -6,3 +6,5 @@ The legacy-alias registry: forms a generating agent must RECOGNIZE when reading 
 **Prior override:** An agent's strongest instinct is to imitate neighboring code. This registry is the standing correction: these seven forms work, appear in real code, and are never the emitted answer.
 
 **Example:** _none by design — this op is the banned-forms registry; a worked example would plant those forms as precedent._
+
+**Checked by:** `spynejs-grammar check`, rule `recognize-never-emit`. A project's `npm test` fails where this rule is broken; a deliberate exception is declared in a comment, `// conformance-allow recognize-never-emit: <the reason>`.

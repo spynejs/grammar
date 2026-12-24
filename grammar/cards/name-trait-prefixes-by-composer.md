@@ -17,3 +17,5 @@ export class ChannelMenuDrawerTraits extends SpyneTrait {
 // self-locates in a stack trace, search hit, or citation
 ```
 **Refs:** ref:SpyneTrait.constructor, 01:the-dom-is-meaningful-structure
+
+**Checked by:** `spynejs-grammar check`, rule `name-trait-prefixes-by-composer`. A project's `npm test` fails where this rule is broken; a deliberate exception is declared in a comment, `// conformance-allow name-trait-prefixes-by-composer: <the reason>`.
