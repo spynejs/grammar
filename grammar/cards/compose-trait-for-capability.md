@@ -20,5 +20,3 @@ _modernized: dropped specimen's sendCachedPayload (deprecated alias; not this op
 **Refs:** ref:SpyneTrait.constructor, ref:ViewStream.constructor, ref:Channel.constructor, 01:why-the-trace-is-possible
 
 ASSIGNMENT FORM (ruled): assign the array literal — props.traits = [XTraits] — never defensive defaults (props.traits = props.traits || [XTraits]). The ViewStream owns its props; a missing traits array should fail loudly, not silently self-heal.
-
-**Checked by:** `spynejs-grammar check`, rule `compose-trait-for-capability`. A project's `npm test` fails where this rule is broken; a deliberate exception is declared in a comment, `// conformance-allow compose-trait-for-capability: <the reason>`.

@@ -16,5 +16,3 @@ static uiMenuDrawer$SetActiveLink(e) {
 // dataset ROUTE links self-describe (data-page-id)
 ```
 **Refs:** ref:SpyneApp.config.route
-
-**Checked by:** `spynejs-grammar check`, rule `read-route-context-from-payload`. A project's `npm test` fails where this rule is broken; a deliberate exception is declared in a comment, `// conformance-allow read-route-context-from-payload: <the reason>`.

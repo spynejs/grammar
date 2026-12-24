@@ -19,5 +19,3 @@ static channelServerReconcile$fireRequest(intent) {
 // the null view's only job: relay this event via sendInfoToChannel
 ```
 **Refs:** ref:ViewStream.appendToNull, ref:ViewStream.sendInfoToChannel, ref:Channel.getChannel
-
-**Checked by:** `spynejs-grammar check`, rule `bridge-channel-output-to-transmit`. A project's `npm test` fails where this rule is broken; a deliberate exception is declared in a comment, `// conformance-allow bridge-channel-output-to-transmit: <the reason>`.

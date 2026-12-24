@@ -16,4 +16,3 @@ Templates carry no logic by design — no if/else, no computed expressions, no h
 - Presence model, three data-driven levels: ITEM presence = shape the array (never conditionalize the main loop); BLOCK presence = object section wrapping an element; ATTRIBUTE presence = pre-computed flags with element-level variants (the dynamic-tag flag pattern) — section blocks NEVER appear mid-tag emitting attribute fragments.
 - RULED: {{.}} is the canonical current-item token in string-array loops; {{.*}} is an interchangeable alias — recognize, never emit.
 
-**Checked by:** `spynejs-grammar check`, rule `shape-data-for-logicless-template`. A project's `npm test` fails where this rule is broken; a deliberate exception is declared in a comment, `// conformance-allow shape-data-for-logicless-template: <the reason>`.
